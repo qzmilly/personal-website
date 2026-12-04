@@ -18,7 +18,7 @@ html,body,main,.scene,header,footer,#lightbox{background:var(--bg)}
 .statement-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.25fr);gap:clamp(24px,4vw,60px);align-items:start}
 .statement .body{font-size:15px;line-height:1.85;overflow-wrap:break-word}
 .statement-column[lang="zh-Hans"] .body{line-height:1.95}
-.statement .statement-title{margin-bottom:64px}
+.statement .statement-title{margin-bottom:128px}
 main:has(.statement:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-start}
 .art-label{font-size:12px;font-weight:400;line-height:1.55;white-space:pre-line;color:var(--text-dim);margin:14px 0 0;text-align:left}
 figure:has(.art-label){display:table;max-width:100%;margin:0 auto 20px}
@@ -81,7 +81,7 @@ main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-
 #p5 .date{font-size:14px;line-height:1.5;color:var(--text)}
 
 /* V15: page four — distinguish reflection from dated archive */
-#p5 .body:nth-child(-n+4){font-size:15px;font-weight:500;line-height:1.5}
+#p5 .body:nth-child(-n+4){font-size:15px;font-weight:400;line-height:1.5}
 #p5 .date{width:min(440px,100%);padding-top:12px;border-top:1px solid var(--border);margin-top:auto;margin-bottom:8px;position:relative}
 #p5 .body:nth-child(n+8){max-width:440px;line-height:1.75;color:var(--text)}
 #p5 .body:nth-child(6){margin-bottom:48px}
@@ -109,11 +109,11 @@ main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-
 @media(min-width:761px){
 #p5 .content{min-height:0;position:relative;padding-bottom:0}
 #p5 .content > .body:nth-child(6){margin-bottom:0}
-#p5 .diary-stage{margin-top:clamp(70px,14vh,170px);width:min(600px,100%);padding-top:10px}
+#p5 .diary-stage{margin-top:clamp(110px,20vh,260px);width:min(600px,100%);padding-top:10px}
 #p5 .reveal-diary{margin-top:4px;padding:4px 0}
 }
 @media(min-width:1050px) and (max-height:850px){
-#p5 .diary-stage{margin-top:clamp(30px,8vh,90px)}
+#p5 .diary-stage{margin-top:clamp(50px,12vh,130px)}
 }
 
 /* V19: progress bar, soft page transitions, image + lightbox fades */
