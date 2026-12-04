@@ -65,7 +65,7 @@ button,select{font-family:inherit}
 @media(max-height:650px) and (min-width:761px){#p4 .body{top:9vh}}
 
 /* V13: fourth page, reflective text and diary */
-#p5 .content{max-width:none;margin:0;min-height:calc(100dvh - 205px);display:flex;flex-direction:column;align-items:flex-start}
+#p5 .content{max-width:none;margin:0;min-height:calc(100dvh - 205px);display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(20px,7vh,90px)}
 main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-start}
 #p5{max-width:none}
 #p5 .body,#p5 .body.en-reading{font-size:14px;line-height:1.5;margin:0;max-width:680px}
@@ -87,17 +87,17 @@ main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-
 #p5 .body:nth-child(6){margin-bottom:48px}
 @media(max-width:760px){#p5 .date{width:95%;padding-top:12px}#p5 .body:nth-child(n+8){max-width:95%}}
 
-#p5 .diary-stage{margin-top:auto;align-self:flex-end;width:min(540px,100%);padding-top:12px;border-top:1px solid var(--border);visibility:hidden;opacity:0;transition:opacity .45s ease}
+#p5 .diary-stage{margin-top:auto;align-self:flex-end;width:min(540px,100%);padding-top:14px;border-top:1px solid var(--accent);visibility:hidden;opacity:0;transition:opacity .45s ease}
 #p5 .diary-stage.revealed{visibility:visible;opacity:1}
-#p5 .diary-stage .date{width:100%;border:0;padding:0;margin:0 0 8px;text-align:right;font-size:14px;color:var(--text)}
-#p5 .diary-stage .body,#p5 .diary-stage .body.en-reading{width:100%;max-width:none;text-align:justify;text-align-last:right;font-size:14px;font-weight:400;line-height:1.75;font-style:italic;color:var(--text);margin:0 0 8px;white-space:normal;overflow-wrap:normal}
+#p5 .diary-stage .date{width:100%;border:0;padding:0;margin:0 0 10px;text-align:right;font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+#p5 .diary-stage .body,#p5 .diary-stage .body.en-reading{width:100%;max-width:none;text-align:justify;text-align-last:right;font-size:13.5px;font-weight:400;line-height:1.75;font-style:italic;color:var(--text-dim);margin:0 0 8px;white-space:normal;overflow-wrap:normal}
 #p5 .diary-stage .body:last-child{margin:0}
 #p5 .reveal-diary{align-self:flex-end;font-size:12px;color:var(--text-dim);padding:8px 0;margin-top:8px}
 #p5 .reveal-diary[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#p5 .diary-stage{transition:none}}
 
 /* V17: narrower reflection and balanced diary lines */
-#p5 .content > .body:nth-child(5),#p5 .content > .body:nth-child(6){width:min(460px,100%);max-width:460px;line-height:1.65;text-align:left}
+#p5 .content > .body:nth-child(5),#p5 .content > .body:nth-child(6){width:min(700px,100%);max-width:700px;line-height:1.65;text-align:left}
 #p5 .content > .body:nth-child(6){margin-top:12px}
 #p5 .diary-stage .body,#p5 .diary-stage .body.en-reading{text-align:left;text-align-last:auto;text-wrap:pretty}
 #p5 .diary-stage .body.en-reading{hyphens:none}
