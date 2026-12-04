@@ -50,6 +50,10 @@ button,select{font-family:inherit}
 #p2 .statement-column[lang="zh-Hans"] .body{font-size:13.5px;line-height:25px;margin:0 0 18px}
 #p2 .statement-column .body:last-child{margin-bottom:0}
 
+/* V21: page 5, shift to upper-left, tighten EN/ZH pair spacing */
+main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start}
+#p6 .body.en-reading{margin-bottom:.575em}
+
 /* V10: chapter title pages, unified with cover hero */
 .chapter .chapter-title{line-height:1.06;margin-bottom:6px}
 .chapter .chapter-title:first-child{font-size:clamp(37px,5.8vw,81px)}
