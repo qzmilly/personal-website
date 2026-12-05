@@ -125,7 +125,7 @@ main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;pa
 #p6 .fragment:nth-of-type(6){top:-90px;left:90%}
 }
 @media(prefers-reduced-motion:reduce){#p6 .timeline-line,#p6 .tp,#p6 .fragment{transition:none;animation:none}}
-#p7 .rec-stack{position:relative;cursor:pointer;aspect-ratio:1179/330;border:1px solid var(--border);border-radius:4px}
+#p7 .rec-stack{position:relative;cursor:pointer;aspect-ratio:1179/330}
 #p7 .rec-card{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease}
 #p7 .rec-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 18px 38px rgba(0,0,0,.4)}
 #p7 .rec-card.revealed{opacity:1}
@@ -148,6 +148,7 @@ main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;pa
 .chapter .chapter-title{line-height:1.06;margin-bottom:6px}
 .chapter .chapter-title:first-child{font-size:clamp(37px,5.8vw,81px)}
 .chapter .chapter-title:nth-child(2){margin-bottom:28px}
+#p4 .chapter-title{font-size:clamp(24px,3.2vw,46px)}
 #p4 .body.en-reading{margin-bottom:4px;font-size:15px;line-height:1.5}
 #p4 .body:last-child{font-size:15px;line-height:1.5}
 @media(min-width:761px){#p4{transform:translateY(-7vh)}}
@@ -159,7 +160,8 @@ main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;pa
 @media(max-height:650px) and (min-width:761px){#p4 .body{top:9vh}}
 
 /* V13: fourth page, reflective text and diary */
-#p5 .content{max-width:none;margin:0;min-height:calc(100dvh - 205px);display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(20px,7vh,90px)}
+#p5 .content{max-width:none;margin:0;min-height:calc(100dvh - 205px);display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(14px,4vh,70px)}
+@media(max-height:800px){#p5 .content{padding-top:clamp(10px,2.5vh,40px)}}
 main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-start}
 #p5{max-width:none}
 #p5 .body,#p5 .body.en-reading{font-size:14px;line-height:1.5;margin:0;max-width:680px}
@@ -207,7 +209,10 @@ main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-
 #p5 .reveal-diary{margin-top:4px;padding:4px 0}
 }
 @media(min-width:1050px) and (max-height:850px){
-#p5 .diary-stage{margin-top:clamp(50px,12vh,130px)}
+#p5 .diary-stage{margin-top:clamp(16px,4vh,60px)}
+}
+@media(max-height:850px){
+#p5 .diary-stage .body,#p5 .diary-stage .body.en-reading{line-height:1.6}
 }
 
 /* V19: progress bar, soft page transitions, image + lightbox fades */
@@ -295,7 +300,7 @@ diaryButton.onclick=revealDiary;
 document.querySelector('#p5').addEventListener('click',e=>{if(!window.getSelection().toString())revealDiary()});
 const originalShow=show;show=function(v){if(n===4&&v===5&&revealDiary())return;originalShow(v);if(n===4){diaryStage.classList.remove('revealed');diaryStage.setAttribute('inert','');diaryButton.hidden=false;}};
 (function(){
-const stack=document.querySelector('#p7 .rec-stack'), hint=document.querySelector('#p7 .rec-hint');
+const scene=document.querySelector('#p7'), stack=document.querySelector('#p7 .rec-stack'), hint=document.querySelector('#p7 .rec-hint');
 if(!stack)return;
 const cards=[...stack.querySelectorAll('.rec-card')];
 let shown=0;
@@ -305,7 +310,7 @@ cards[shown].classList.add('revealed');
 shown++;
 if(shown>=cards.length)hint.classList.add('done');
 }
-stack.addEventListener('click',revealOne);
+scene.addEventListener('click',e=>{if(!window.getSelection().toString())revealOne();});
 stack.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealOne();}});
 })();
 (function(){
