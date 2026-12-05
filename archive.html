@@ -59,6 +59,7 @@ main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;pa
 
 /* V22: page 5 trauma timeline, animated draw-in */
 #p6 .timeline{position:fixed;left:3vw;right:3vw;bottom:260px;z-index:4;pointer-events:none}
+@media(max-height:800px){#p6 .timeline{bottom:clamp(40px,calc(78vh - 387px),260px)}}
 #p6 .timeline-track{position:relative;height:1px;background:var(--border)}
 #p6 .timeline-line{position:absolute;top:0;left:0;height:1px;width:0;background:var(--accent);transition:width 1.8s cubic-bezier(.4,0,.2,1)}
 #p6.show .timeline-line{width:100%}
@@ -102,6 +103,7 @@ main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;pa
 #p6 .fragment.dragging{opacity:1;cursor:grabbing;transition:opacity .2s ease;z-index:10}
 #p6 .fragment.placed{opacity:.9}
 #p6 .frag-hint{position:fixed;left:0;right:0;bottom:168px;z-index:4;text-align:center;pointer-events:none}
+@media(max-height:800px){#p6 .frag-hint{bottom:clamp(20px,calc(78vh - 479px),168px)}}
 #p6 .frag-hint span{display:block;font-size:11px;letter-spacing:.03em;color:var(--text-dim);opacity:.6}
 #p6 .frag-hint .hint-zh{margin-top:3px}
 @media(max-width:760px){
