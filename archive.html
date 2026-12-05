@@ -229,15 +229,17 @@ main:has(#p5:not([hidden])){padding-left:5vw;padding-right:5vw;align-items:flex-
 .scene.show{opacity:1}
 figure img{opacity:0;transition:opacity .5s ease}
 figure img.loaded{opacity:1}
+figure figcaption{opacity:0;transition:opacity .5s ease}
+figure img.loaded~figcaption{opacity:1}
 #lightbox{opacity:0;transition:opacity .25s ease}
 #lightbox.show{opacity:1}
 body.lb-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.scene,figure img,#lightbox{transition:none}}
+@media(prefers-reduced-motion:reduce){.scene,figure img,figure figcaption,#lightbox{transition:none}}
 
 /* V20: lighter text on the cover, statement and first chapter opening */
 #p1,#p2,#p4,#p15,#p24{color:var(--text-dim)}
 #p9 .prose .body.en-reading,#p9 .p9-quote .body.en-reading{margin-bottom:0}
-main:has(#p9:not([hidden])){padding-left:4vw;padding-right:1vw;align-items:flex-start}#p9{max-width:none}
+main:has(#p9:not([hidden])){padding-left:1vw;padding-right:1vw;align-items:flex-start}#p9{max-width:none}
 #p9 .content{display:flex;flex-direction:column}
 #p9 .split{grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:flex-start;gap:clamp(24px,4vw,70px)}
 #p9 .p9-art-row{display:flex;align-items:flex-start;justify-content:flex-end;flex-wrap:wrap;gap:clamp(10px,1vw,20px)}
@@ -256,6 +258,7 @@ main:has(#p10:not([hidden])){padding-left:1vw;padding-right:4vw}
 #p10 .split{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(24px,4vw,70px)}
 #p10 .art img{max-height:calc(100dvh - 260px)}
 #p10 .diary-stage{margin-top:28px;padding-top:14px;border-top:1px solid var(--accent);visibility:hidden;opacity:0;transition:opacity .45s ease}
+#p10 .diary-stage .date{border:0;padding:0;margin:0 0 10px}
 #p10 .diary-stage.revealed{visibility:visible;opacity:1}
 #p10 .reveal-diary{font-size:12px;color:var(--text-dim);padding:8px 0;margin-top:8px}
 #p10 .reveal-diary[hidden]{display:none}
