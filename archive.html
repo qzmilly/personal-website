@@ -52,10 +52,10 @@ button,select{font-family:inherit}
 
 /* V21: page 5, shift to upper-left, tighten EN/ZH pair spacing */
 main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;padding-left:6vw;padding-right:6vw}
-#p6{margin-top:clamp(40px,14vh,170px)}
+#p6{margin-top:clamp(20px,8vh,110px)}
 #p6 .content>.body:nth-child(-n+4){transform:translateY(-30px)}
 #p6 .content{margin:0}
-#p6 .body.en-reading{margin-bottom:0}
+#p6 .body.en-reading{margin-bottom:0;font-size:15px}
 #p6 .content .body:not(.en-reading){font-size:14px}
 
 /* V22: page 5 trauma timeline, animated draw-in */
@@ -136,11 +136,13 @@ main:has(#p6:not([hidden])){align-items:flex-start;justify-content:flex-start;pa
 #p7 .rec-hint{margin-top:14px;font-size:11px;line-height:1.6;color:var(--text-dim);opacity:.7;transition:opacity .5s ease}
 #p7 .rec-hint span{display:block}
 #p7 .rec-hint.done{opacity:0}
-#p7 .body.en-reading{margin-bottom:.4em}
+#p7 .body.en-reading{margin-bottom:.4em;font-size:15px}
 #p7 .prose .body{line-height:1.75}
 #p7 .prose .body:not(.en-reading){margin-bottom:2.3em}
 #p7 .prose .body:not(.en-reading):last-child{margin-bottom:0}
 #p7 .prose .body:not(.en-reading){font-size:14px}
+#p8 .body.en-reading{font-size:15px}
+#p8 .content .body:not(.en-reading){font-size:14px}
 
 /* V10: chapter title pages, unified with cover hero */
 .chapter .chapter-title{line-height:1.06;margin-bottom:6px}
