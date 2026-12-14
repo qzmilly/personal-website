@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A personal archive of living with PTSD — written records, paintings and archival material by Milly Zhang.">
+<title>An Archive of Being | Milly Zhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:rgba(0,0,0,.85);
+  --ink-2:rgba(0,0,0,.75);
+  --ink-3:rgba(0,0,0,.6);
+  --ink-4:rgba(0,0,0,.4);
+  --ink-5:rgba(0,0,0,.25);
+  --accent:#b23333;
+  --bg:#fdfdfb;
+  --font:"Hanken Grotesk",-apple-system,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --footer-h:84px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);font-size:16px}
+@media(max-width:760px){html{font-size:14px}}
+body{margin:0;font-family:var(--font);font-weight:550;font-size:1.2rem;line-height:1.2;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2{font-family:var(--font);margin:0;color:var(--ink)}
+h1{font-weight:800;font-size:4.1rem;line-height:1;letter-spacing:-0.015em}
+h2{font-weight:750;font-size:2.4rem;line-height:1;letter-spacing:-0.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+i,em{font-style:italic}
+.cap,.caption{font-size:0.8rem;font-weight:450;line-height:1.3;color:var(--ink);display:block}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:1.8rem;width:100%}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:1.4rem}}
+.accent{color:var(--accent)}
+hr{border:none;border-top:1px solid var(--ink-5);margin:0 0 .9rem}
+img{max-width:100%;display:block}
+.fig{margin:0}
+.fig img{width:100%;height:auto}
+.fig .cap{margin-top:.6rem}
+.quote-card{max-width:420px}
+.quote-card .cap-date{font-size:.95rem;font-weight:650;margin-bottom:.8rem;display:block}
+.quote-card i{font-size:1.02rem;line-height:1.45;display:block}
+.quote-card i+i{margin-top:.9rem}
+
+/* ===== chrome: top nav + fixed footer ===== */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;
+  padding:1.6rem 2.2rem;font-size:1rem;font-weight:600;pointer-events:none}
+.topnav a{pointer-events:auto}
+body[data-route="home"] .topnav{display:none}
+@media(max-width:760px){.topnav{padding:1.1rem 1.3rem}}
+
+.sitefooter{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);
+  padding:1.1rem 2.2rem 1.3rem;pointer-events:none}
+body[data-route="home"] .sitefooter,
+body[data-route="statement2"] .sitefooter{background:transparent}
+.footer-row{display:flex;align-items:center;justify-content:space-between;font-size:1rem;font-weight:650}
+.footer-row a{pointer-events:auto;text-decoration:underline;text-underline-offset:3px}
+.footer-arrow{color:var(--ink-4);font-size:.9rem}
+.back-link[hidden],.next-link[hidden]{visibility:hidden}
+.footer-copy{margin-top:.5rem;font-size:.78rem;color:var(--ink-4)}
+@media(max-width:760px){.sitefooter{padding:.9rem 1.3rem 1.1rem}}
+
+/* ===== page / section machinery ===== */
+main{min-height:100vh}
+.page{display:none;min-height:100vh;padding:0 0 calc(var(--footer-h) + 1rem)}
+.page.active{display:block}
+.sub{min-height:100vh;padding:7.5rem 6vw 4rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.sub.top{justify-content:flex-start;padding-top:9rem}
+.sub.tight{min-height:0;padding-top:2.5rem;padding-bottom:2.5rem}
+@media(max-width:760px){.sub{padding:6.5rem 6vw 3rem}.sub.top{padding-top:7rem}}
+
+/* ===== HOME ===== */
+.page-home .sub{min-height:100vh;padding:0 6vw;justify-content:flex-start;padding-top:9vh;position:relative;overflow:hidden}
+.page-home{padding-bottom:0}
+.home-grad{position:absolute;inset:0;z-index:0;
+  background-color:#e64a35;
+  background-image:radial-gradient(circle at 50% 50%,#191819 0%,#191819 14%,#579e56 46%,#e64a35 78%);
+}
+.home-grain{position:absolute;inset:0;z-index:1;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+}
+.home-content{position:relative;z-index:2;max-width:760px}
+.home-content h1{margin-bottom:.3rem}
+.home-content .subtitle{font-size:1.55rem;font-weight:650;margin-bottom:2.4rem}
+.home-content .byline{font-size:1.05rem;font-weight:600}
+@media(max-width:760px){.home-content h1{font-size:2.7rem}.home-content .subtitle{font-size:1.15rem}}
+
+/* ===== STATEMENT (1 + 2) ===== */
+.page-statement .sub{max-width:1100px;margin:0 auto}
+.page-statement h2{margin-bottom:3.2rem}
+.statement-grid{gap:3rem}
+.statement-col{grid-column:span 6}
+.statement-col p{margin-bottom:1.1rem;color:#484141}
+.statement-col p:last-child{margin-bottom:0}
+.statement-col[lang="zh"] p{line-height:1.9}
+@media(max-width:760px){.statement-col{grid-column:span 1}}
+
+.colophon .sub{max-width:900px}
+.colophon b{display:block;margin-bottom:.15rem}
+.colophon .block{margin-bottom:1.7rem}
+.colophon .block:last-child{margin-bottom:0}
+.colophon .shot{grid-column:span 5;opacity:.9}
+.colophon-grid{gap:2rem}
+.colophon-text{grid-column:span 7}
+@media(max-width:760px){.colophon-shot{display:none}.colophon-text{grid-column:span 1}}
+
+/* ===== CHAPTER hero ===== */
+.chapter-hero h1{margin-bottom:3rem}
+.chapter-hero .lede{grid-column:7 / span 4;color:#484141;font-size:1.05rem;line-height:1.55}
+.chapter-hero .lede.plain{color:var(--ink)}
+@media(max-width:760px){.chapter-hero .lede{grid-column:span 1}}
+.lyric{grid-column:7/span 4;font-size:1.3rem;line-height:1.5}
+.lyric .credit{margin-top:1.4rem;font-size:1.05rem}
+@media(max-width:760px){.lyric{grid-column:span 1}}
+
+/* ===== reusable section kinds ===== */
+.panel{position:relative;color:#f8f3f3}
+.panel .sub{position:relative;z-index:1}
+.panel-time{background:linear-gradient(180deg,#b23333 0%,#c96a56 38%,#cfe3c9 78%,var(--bg) 100%)}
+.panel-presence{background:linear-gradient(180deg,#cdd400 0%,#ff7a00 55%,#f21400 100%)}
+.panel-body{background:linear-gradient(180deg,#121010 0%,#5c211b 55%,#8b3a2f 100%)}
+.panel-dark{background:#1c1c1c}
+.panel-tint{background:#eef0e4}
+.panel-center{max-width:780px;margin:0 auto;text-align:center;font-size:1.05rem;line-height:1.6}
+.panel-center p{margin-bottom:1rem}
+.panel-center p:last-child{margin-bottom:0}
+.panel-center b{font-weight:750}
+.sparkle{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),
+    radial-gradient(2px 2px at 80% 15%,#fff,transparent),
+    radial-gradient(2px 2px at 30% 60%,#fff,transparent),
+    radial-gradient(2px 2px at 65% 75%,#e3fff4,transparent),
+    radial-gradient(2px 2px at 90% 50%,#fff4d6,transparent),
+    radial-gradient(2px 2px at 45% 40%,#fff,transparent),
+    radial-gradient(2px 2px at 15% 85%,#fff,transparent);
+  background-size:340px 340px;
+  animation:sparkleDrift 50s linear infinite,sparkleGlow 7s ease-in-out infinite;
+}
+@keyframes sparkleDrift{from{background-position:0 0}to{background-position:340px -340px}}
+@keyframes sparkleGlow{0%,100%{opacity:.3}50%{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.sparkle{animation:none}}
+
+/* freeform scattered-photo clusters */
+.freeform{position:relative;width:100%;height:340px}
+.freeform img{position:absolute;box-shadow:.3rem .3rem .6rem rgba(0,0,0,.28);border-radius:1px}
+@media(max-width:760px){.freeform{height:240px}}
+
+/* image grids */
+.imggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem}
+.imggrid img{aspect-ratio:3/4;object-fit:cover;box-shadow:.2rem .2rem .4rem rgba(0,0,0,.2)}
+@media(max-width:760px){.imggrid{grid-template-columns:repeat(3,1fr)}}
+
+.label-red{color:var(--accent);font-size:.95rem;text-align:center;margin-top:1rem}
+
+/* diary / dated quote cards */
+.datequote{border-top:1px solid var(--ink-5);padding-top:.9rem}
+.datequote .d{font-weight:650;font-size:1.02rem;margin-bottom:.8rem;display:block}
+.datequote.accent{border-top-color:rgba(178,51,51,.3)}
+.datequote.accent .d,.datequote.accent i{color:var(--accent)}
+.datequote.light{border-top-color:rgba(255,255,255,.3)}
+.datequote.light .d,.datequote.light i{color:#fbe8e2}
+
+.hl{background:#f8f3f3;display:inline;box-decoration-break:clone;padding:.1em 0}
+
+.downarrow{color:var(--ink-4);font-size:1rem;text-align:center}
+
+/* mobile section padding safety */
+@media(max-width:760px){.sub .cols{row-gap:2.2rem}}
+.sub-split{display:flex;flex-wrap:wrap;gap:3rem;align-items:center}
+.sub-split>div{flex:1 1 320px}
+</style>
+</head>
+<body data-route="home">
+
+<header class="topnav">
+  <a data-link="home">An Archive of Being</a>
+  <span>Milly Zhang</span>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="page page-home active" data-page="home">
+  <div class="sub">
+    <div class="home-grad"></div>
+    <div class="home-grain"></div>
+    <div class="home-content">
+      <h1>An Archive of Being</h1>
+      <p class="subtitle">A personal archive of living with PTSD</p>
+      <p class="byline">Milly Zhang</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATEMENT 1 ================= -->
+<section class="page page-statement" data-page="statement1">
+  <div class="sub top">
+    <h2>Project Statement</h2>
+    <div class="cols statement-grid">
+      <div class="statement-col" lang="en">
+        <p>At the age of twenty-nine, I was diagnosed with post-traumatic stress disorder (PTSD). The aftermath of trauma profoundly changed my life, marking the beginning of a long process of recovery, during which I received treatment at NHS. PTSD is not an unfamiliar condition for the general public.</p>
+        <p>In popular media, PTSD is often presented with screaming, nightmares and panic - a visible and dramatised form of suffering. Yet it was not until I began living with PTSD that I realised that post-traumatic stress also involves a series of cognitive and bodily responses that permeate everyday life. These less visible experiences are normally difficult to capture on camera — an altered perception of reality, the disruption of memory, a sense of detachment from my body, uncontrollable avoidance and drifting attention — they constituted much of my daily experience, yet were difficult to articulate to others.</p>
+        <p>I was living with a condition, but I had to rely on the external imagination of it to determine whether my own experience was real.</p>
+        <p>Dominant narratives of trauma often follow a pattern similar to what medical sociologist Arthur W. Frank calls the restitution narrative: suffering will ultimately find meaning, and trauma will eventually be healed. I gradually realised that this internalised narrative was a source of anxiety for me — recovery seemed to have become a moral responsibility for trauma survivors. Yet trauma is not simply a problem waiting to be resolved; living with trauma can instead become a condition of everyday existence.</p>
+        <p>In this project, I revisit and organise my written records, paintings and other personal archival materials from my time in PTSD treatment. I hope to offer alternative narratives and representations of trauma and recovery, and to question the established image of PTSD in popular culture.</p>
+        <p>I also hope that this archive can offer some comfort to those who similarly feel as though they are drowning in deep waters. Living with post-traumatic stress can be a profoundly lonely experience, but you are not alone in what you are going through.</p>
+        <p>Finally, I would like to express my gratitude to my therapist. It was during our sessions that she encouraged me to share my paintings, and it was through this encouragement that the idea for this project first began to take shape.</p>
+      </div>
+      <div class="statement-col" lang="zh">
+        <p>在二十九岁这一年，我确诊了创伤后应激障碍（PTSD）。创伤的后遗症让我的生活发生了巨大的改变，我也由此开始了漫长的恢复过程，并在 NHS 接受治疗。</p>
+        <p>PTSD 对大众而言并不是一个陌生的病症。在大众文化的表征中，PTSD 充满了尖叫、噩梦与恐慌，呈现一种外显的、戏剧化的痛苦。但直到我开始与 PTSD 共存，我才发现，创伤应激是一系列弥散于日常生活中的认知与身体反应。那些更加隐蔽、难以被镜头捕捉的经验——对现实感知的改变、记忆的失序、与身体的疏离，无法控制的回避，以及注意力的游移——构成了我大部分的日常体验，却又难以向外界言说。</p>
+        <p>我明明正在经历一种疾病，却需要借助外部世界对这种疾病的想象，来判断自己的经验是否真实。</p>
+        <p>主流的创伤叙事往往遵循着一种类似于医学社会学家 Arthur W. Frank 所称的"复原叙事"（restitution narrative）的模式：痛苦终将获得意义，创伤终将被疗愈。我逐渐意识到，这样一套内化的叙事让我焦虑——复原，似乎成了创伤幸存者的道德责任。然而，创伤并不只是一个等待被解决的问题，与创伤共存，更可能成为一种日常生存状态。</p>
+        <p>在这个项目中，我重新整理了 PTSD 治疗期间留下的文字记录、绘画及其他私人档案。我希望通过这些材料，为创伤与治疗提供不同的叙述与表征，并对大众文化中既有的 PTSD 形象提出质疑。</p>
+        <p>我也希望这份档案能够给那些同样感到自己溺于深海之中的人带来一点慰藉。创伤应激往往是一种极其孤独的体验，但你并不是一个人在与这一切做斗争。</p>
+        <p>最后，我想向我的咨询师表达感谢。正是在治疗期间，她鼓励我公开发表自己的画作，也让我萌生了制作这个项目的想法。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIME ================= -->
+<section class="page" data-page="time">
+
+  <div class="sub chapter-hero">
+    <h1>The Play of Time<br>时间的游戏</h1>
+    <div class="cols">
+      <div></div>
+      <div class="lede">
+        To return to the present, one must relive the past, again and again.<br>
+        为了回到当下，我们却必须一遍又一遍地回到过去。
+      </div>
+    </div>
+  </div>
+
+  <div class="sub top">
+    <div class="cols">
+      <div style="grid-column:2/span 6">
+        <p style="margin-bottom:1.4rem">Is time an illusion?<br>If so, what is the meaning of time for trauma?<br>时间是一场幻觉吗？<br>如果是的话，时间对于创伤的意义是什么？</p>
+        <p>Trauma disrupts the order of time. Ordinary memories tend to fade with time, but traumatic memories do not. They suddenly intrude into the present, unexpected and vividly alive.<br>
+        创伤让时间失序。自然记忆随着时间褪色，而创伤记忆则相反。它以意想不到，新鲜生动的方式突然闯入当下。<br><br>
+        One moment, I am walking in the sunshine or sitting on a London bus; the next, I find myself back in one of the darkest moments of my past, unable to find a way out.<br>
+        上一秒我走在阳光和煦的路上，坐在伦敦的公车里，下一秒我却突然回到了曾经的至暗时刻，找不到出口。</p>
+      </div>
+      <div style="grid-column:9/span 4" class="quote-card">
+        <div class="datequote accent">
+          <span class="d">6th Aug 2026</span>
+          <i>"All the memories came rushing out of my body. My hands suddenly felt cold, and a wave of cold swept through my entire body. I couldn't help clenching my fists. Tears came to my eyes as I remembered how my body used to shake uncontrollably. I felt dazed on my way back…"</i>
+          <i>"所有记忆从身体里冒出来，瞬间觉得双手特别冰冷，一股寒意袭卷全身。忍不住紧攥着拳头，想到曾经控制不住发抖的身体就流下眼泪。后来走回去的路上整个人都非常恍惚……"</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub panel panel-time">
+    <div class="sparkle"></div>
+    <div class="panel-center">
+      <p>My trauma treatment began with the construction of a timeline.<br>我的创伤治疗始于时间线的建立。</p>
+      <p>Fragmented, scattered memories were picked up one by one and placed back onto an 'objective' <b>timeline</b>.<br>碎片化的，四散的记忆，被一枚一枚捡起，重新安置在一条"客观"的<b>时间线</b>上。</p>
+      <p>From then on, there were 'before' and 'after', trauma had a beginning and an ending, the suffering was no longer boundless.<br>从此，事件有了先后，创伤有了开始和结束，痛苦不再无边无际。</p>
+    </div>
+    <div class="cols" style="margin-top:4.5rem">
+      <div style="grid-column:1/span 7">
+        <div class="freeform">
+          <img src="assets/cargo/time_E3265080_IMG_6943.webp" alt="" style="left:16.7%;top:0%;width:29%;z-index:2;transform:rotate(-3deg)">
+          <img src="assets/cargo/time_H3265080_IMG_6944.webp" alt="" style="left:42%;top:11%;width:27%;z-index:1;transform:rotate(2deg)">
+          <img src="assets/cargo/time_Z3265080_IMG_6942.webp" alt="" style="left:8.6%;top:19.3%;width:28.5%;z-index:3;transform:rotate(1deg)">
+          <img src="assets/cargo/time_K3265080_IMG_6941.webp" alt="" style="left:56%;top:28.7%;width:33%;z-index:4;transform:rotate(-2deg)">
+        </div>
+        <p class="label-red">Screenshots of voice recordings on my phone (selected)</p>
+      </div>
+      <div style="grid-column:8/span 5">
+        <p style="margin-bottom:1rem">Sitting in the therapy room, I played with memory and time.<br>坐在咨询室里，我把玩记忆，和时间游戏。</p>
+        <p style="margin-bottom:1rem">As instructed, I closed my eyes and recounted the trauma in the present tense, again and again, exhausting every detail.<br>
+        Speak. Record. Listen back at home. Look for details left untold. Write them down. Photograph the notes. Send them to my therapist. Repeat. Until every detail of the trauma had been poured out.<br>
+        根据要求，我闭上双眼，用一般现在时讲述创伤，反复讲述，穷尽细节。录音。回家倾听。寻找未被讲述的细节。记下笔记补充，把笔记发给咨询师。如此反复。直到所有创伤细节倾倒竭尽。</p>
+        <p>Each time I recounted it, I had to imagine that it was happening right here, right now…<br>每一次讲述，我都必须想象它此时此刻正在发生……</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub top">
+    <div class="imggrid" style="margin-bottom:.9rem">
+      <img src="assets/cargo/time_U3265089_IMG_6886.webp" alt="">
+      <img src="assets/cargo/time_B3265093_Screenshot-2026-12-06-at-14.58.00.webp" alt="">
+      <img src="assets/cargo/time_O3265089_IMG_6885.webp" alt="">
+      <img src="assets/cargo/time_A3265089_IMG_6884.webp" alt="">
+      <img src="assets/cargo/time_T3265089_IMG_6883.webp" alt="">
+      <img src="assets/cargo/time_W3265089_IMG_6882.webp" alt="">
+    </div>
+    <div class="imggrid">
+      <img src="assets/cargo/time_T3265089_IMG_6891.webp" alt="">
+      <img src="assets/cargo/time_K3265089_IMG_6890.webp" alt="">
+      <img src="assets/cargo/time_C3265089_IMG_6889.webp" alt="">
+      <img src="assets/cargo/presence_W3265089_IMG_6888.webp" alt="">
+      <img src="assets/cargo/time_B3265093_Screenshot-2026-12-06-at-14.58.00.webp" alt="">
+      <img src="assets/cargo/time_K3265089_IMG_6887.webp" alt="">
+    </div>
+    <p class="label-red">Memory notes sent to my therapist (selected)</p>
+    <div class="panel-center" style="max-width:640px;margin-top:3.5rem">
+      <p style="color:var(--accent)">To return to the present, I must relive the past, again and again.<br>为了摆脱过去，我却要一遍又一遍地回到过去。</p>
+    </div>
+  </div>
+
+  <div class="sub top">
+    <div class="cols">
+      <div style="grid-column:2/span 5">
+        <p style="margin-bottom:1.3rem">Most of my accounts of trauma were in English, which is not my native language.<br>
+        As a result, I often felt as though I were an outside observer.<br>
+        由于我用英语进行大部分的讲述，<br>很多时候使用非母语讲述，让我感到自己仿佛是一个旁观者。</p>
+        <p style="margin-bottom:1.3rem">To experience the reliving more vividly, I experimented with different ways of narrating my memories.<br>
+        I used AI to transcribe the recordings and translate them into Chinese, my native language, so that I could read them. I also tried drawing scenes from my flashbacks — this gave me a stronger sense of returning to the past and helped my therapist better understand my memories.<br>
+        为了感受到更强烈的创伤再现，我尝试了更多不一样的叙事方式。我用AI转译录音变成母语中文的文本阅读，也试着将闪回画面画下来——这给我更加强烈地回到过去的感觉，也帮助咨询师更好地理解我的回忆。</p>
+        <p>The first time I translated a fresh and sharp memory into an image, it brought me to tears.<br>第一次将一段鲜活、清晰的记忆转译为图像时，我忍不住流下了眼泪。</p>
+      </div>
+      <div style="grid-column:8/span 4" class="sub-split">
+        <div><img src="assets/cargo/time_X3265099_Untitled_Artwork-59.webp" alt=""></div>
+        <div>
+          <img src="assets/cargo/time_J3265099_Untitled_Artwork-60.webp" alt="">
+          <p class="cap" style="text-align:right">Sketches on iPad<br>2026</p>
+        </div>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3.5rem">
+      <div style="grid-column:2/span 6">
+        <img src="assets/cargo/time_K3265135_Untitled_Artwork-61.webp" alt="">
+        <p class="cap">Untitled<br>Digital painting<br>40 × 30 cm, 2026</p>
+      </div>
+      <div style="grid-column:10/span 3" class="quote-card">
+        <div class="datequote accent">
+          <span class="d">9th Jan 2026</span>
+          <i>"A flashback feels like this: one moment, I am lying quietly in bed; the next, my teenage self is suddenly thrashing about inside my body, trying to break out, saying how sad, how regretful, how unfortunate, how I wish I could go back… My twenty-eight-year-old self watches in astonishment, unable to believe that she has actually managed to get out."</i>
+          <i>"闪回的感觉就像明明安静地躺在床上，下一秒十几岁的我突然在身体里横冲直撞想要钻出去，说好哀伤，好后悔，好遗憾，好想回到过去，二十八岁的我错愕地看着她竟然可以跑出来。"</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="cols">
+      <div style="grid-column:2/span 3">
+        I sit before you,<br>made up of fragments of memories flashing back from countless times and spaces.<br><br>
+        我坐在你的面前，<br>由无数时空的记忆闪回碎片组成。
+      </div>
+      <div style="grid-column:6/span 6" style="text-align:center">
+        <img src="assets/cargo/time_Y3265142_painting-23.webp" alt="" style="max-width:59%;margin:0 auto">
+        <p class="cap" style="text-align:center;margin-top:.8rem">Flashback<br>Digital painting<br>30 × 40 cm, 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub panel-tint">
+    <div class="cols">
+      <div style="grid-column:2/span 3">
+        <div class="datequote accent">
+          <span class="d">8th Sep 2026</span>
+          <i>"Every time I finished reliving the trauma and opened my eyes, my therapist was always there in front of me. Her sitting there meant that my nightmare was over. She would say, with such sincerity, 'Well done… you've been doing really, really well.' And then I would feel so happy. I was back in reality again."</i>
+          <i>"在我经历完创伤记忆重现之后，睁开眼睛，永远看到的是咨询师在我面前。她坐在那里，意味着我的噩梦结束了。她会特别由衷地感慨，well done... you've been doing really, really well. 然后我就会很开心，我又回到了现实。"</i>
+        </div>
+      </div>
+      <div style="grid-column:6/span 4">
+        <div class="datequote accent">
+          <span class="d">8th Nov 2026</span>
+          <i>"I am obsessed by the moment I open my eyes… I will return to that moment countless times, as though returning to the very beginning of my existence, not yet knowing how I exist within this reality. My emotions and senses may need a little time to catch up. But someone is already there in this reality to catch me. Like a newborn animal, I am thrown into this world without a choice, cared for by her in a moment of vulnerability."</i>
+          <i>"睁开眼睛的那一刻让我沉迷……我将在无数次重新回到睁开眼睛的那一刻，好像回到了出生的起点，我还没有办法知道自己是怎么存在于这个现实。情绪和感官也许需要一点时间。可是有人已经在这个现实里接住我。我像刚出生的动物，无法选择地被抛到这个世界上，在脆弱的一刻被她照拂。"</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="cols" style="margin-bottom:3.5rem">
+      <div style="grid-column:2/span 3"><img src="assets/cargo/time_R3265154_MillyZhang_ThenAndNow_Panel1.webp" alt=""></div>
+      <div style="grid-column:5/span 5"><img src="assets/cargo/time_N3265154_MillyZhang_ThenAndNow_Panel2.webp" alt=""></div>
+    </div>
+    <p class="cap" style="margin-bottom:3rem">Then and Now<br>Acrylic on canvas, diptych<br>20 × 20 cm each, 2026</p>
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:2/span 9">
+        I stand with one foot in the terror of a traumatic memory, the other in the warmth of the therapy room.<br>
+        One body, yet existing in two realities, in two different times, all at once.<br><br>
+        我的一只脚站在恐怖的回忆，另一只脚站在温暖的咨询室里。<br>
+        同一具身体，同时存在于两个现实，两个时间。
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= PRESENCE ================= -->
+<section class="page" data-page="presence">
+
+  <div class="sub chapter-hero" style="padding-top:11rem">
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:2/span 7"><h1>The Presence<br>and the Absence<br>在场与缺席</h1></div>
+    </div>
+    <div class="cols" style="margin-top:4.5rem">
+      <div style="grid-column:7/span 5" class="quote-card">
+        <div class="datequote">
+          <span class="d">12th Apr 2026</span>
+          <i style="color:#484141">"The things that happened always made me feel as though I were being transported somewhere deep, deep beneath the surface of the earth, so deep that no one knows what it feels like to be there."</i>
+          <i style="color:#484141">"发生过的事情总让我觉得被输送往一个离地表很深很深的地方，深到没有人知道这是什么感觉。"</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub top">
+    <div class="cols">
+      <div style="grid-column:2/span 4">
+        In the early stages of my post-traumatic stress, I drew a disturbing scene from a nightmare:<br>
+        In the dream, I kept encountering another me, but I could not even recognise her face.<br><br>
+        创伤应激初期的某一天，我画下了噩梦让我心惊的一幕：我在梦里不断遇见另一个自己，可是我却连她的脸都看不清。
+      </div>
+      <div style="grid-column:7/span 6">
+        <img src="assets/cargo/presence_W3265063_Qing-Zhang_Dream.webp" alt="">
+        <p class="cap" style="text-align:right">Dream<br>Digital painting<br>40 × 30 cm, 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub panel panel-dark">
+    <div class="panel-center" style="max-width:680px">
+      <p>It was only after I began treatment, when I looked back at the dream in this painting, that I suddenly recognised it as '<b>dissociation</b>' —</p>
+      <p>My body was present, yet my mind and spirit could not be.</p>
+      <p>直到后来接受了治疗，当我回看这幅画里的梦境时，我才猛然惊觉这就是"解离"——<br>我的身体在场，我的精神、心智却又无法在场。</p>
+      <p style="margin-top:2rem">My rational mind tells me when to smile when talking to people, and when to nod as a gesture of friendliness, but in reality, I feel nothing.</p>
+      <p>Sometimes, I cannot tell whether what I am experiencing is a reality shaped by trauma or my genuine experience of the world.</p>
+      <p>理智告诉我在该笑的时候笑，该表示友好的时候表示点头，但其实我什么也感觉不到。<br>有时候我分不清，这究竟是创伤带给我的现实，还是我的真实体验。</p>
+    </div>
+  </div>
+
+  <div class="sub panel-tint top">
+    <div class="cols">
+      <div style="grid-column:2/span 6" style="text-align:center">
+        <img src="assets/cargo/presence_X3265202_Untitled_Artwork-64.webp" alt="" style="max-width:65%;margin:0 auto 2.5rem">
+      </div>
+    </div>
+    <div class="cols">
+      <div style="grid-column:1/span 7">
+        <div class="freeform" style="height:260px">
+          <img src="assets/cargo/presence_Q3265253_0Untitled_Artwork-61.webp" alt="" style="left:18.6%;top:0;width:36%;z-index:1;transform:rotate(-2deg)">
+          <img src="assets/cargo/presence_V3265253_Untitled_Artwork-630.webp" alt="" style="left:27%;top:40%;width:38%;z-index:2;transform:rotate(3deg)">
+        </div>
+      </div>
+      <div style="grid-column:9/span 4;align-self:center">
+        <img src="assets/cargo/presence_Z3265203_Untitled_Artwork-65.webp" alt="" style="max-width:72%">
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="cols">
+      <div style="grid-column:2/span 4">
+        — As though sinking to the bottom of the sea.<br>
+        You can see the people around you, yet they cannot see that you are drowning.<br><br>
+        ——如同坠入海底。你可以见到身边的人，他们却看不见你正在溺水。
+      </div>
+      <div style="grid-column:8/span 4">
+        <img src="assets/cargo/presence_D3265207_new-passport01.webp" alt="">
+      </div>
+    </div>
+    <div class="cols" style="margin-top:4rem">
+      <div></div>
+      <div style="grid-column:2/span 8">
+        <p style="margin-bottom:.4rem"><i>And the interesting thing is,</i></p>
+        <p>It is only in the process of recovery that I come to realise how much was 'wrong' with the way I had been experiencing the world.<br><br>
+        而神奇的是——<br>人竟然是在恢复的过程中，才发现自己曾经的状态是"不对劲"的。</p>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3rem">
+      <div style="grid-column:4/span 4">
+        <img src="assets/cargo/presence_I3265214_2f966f7e-752d-4b8f-a95f-2dc1b6fdb4d4.webp" alt="">
+      </div>
+      <div style="grid-column:8/span 4">
+        <img src="assets/cargo/presence_I3265214_8ddd7150-2e20-44eb-add7-4f14aee66f4f.webp" alt="">
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3rem">
+      <div style="grid-column:6/span 1"></div>
+      <div style="grid-column:7/span 4" class="quote-card">
+        <div class="datequote accent">
+          <span class="d">15th Jul 2026</span>
+          <i>"Today I made two drawings to show my therapist how my PTSD symptoms have changed over the past few sessions. The one on the left shows how I felt before starting therapy: my soul was always drifting away, my mind wandering, and I could never really be 'present'. The one on the right shows how I've been feeling recently. I can finally feel my soul returning to my body, and myself returning to the present moment. It is only after returning to a normal state that I realise how far from normal you once were…"</i>
+          <i>"今天画了两个图告诉咨询师我几个session以来PTSD的变化。左边是开始咨询前，魂魄总是飘离，思绪游移，没办法真的"在场"。右边是最近，我终于真的又感受到魂魄附体，回到当下一刻的感觉。在回归正常状态之后才会发现以前有多不正常……"</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub panel panel-presence">
+    <div class="panel-center" style="max-width:720px;color:#f21a1a">
+      <p>How does a person who is ill come to know that they are ill?<br>一个生病的人，该如何知道自己生病了？</p>
+      <p>This seems to be a paradox. If I had never experienced what it felt like to get better, I would have had no idea how different my previous state had been.<br>
+      这似乎是一个悖论。如果我不曾体验过好转的感觉，也就无从认识自己曾经的状态究竟有何不同。</p>
+      <p>Before I had developed an understanding of my own experience, I could neither name it nor put it into words. Much of the time, I simply lived in this state of confusion.<br>
+      在对自身经验的认识尚未建立起来之前，无法命名，无法言说，更多时候，我只是一直生活在这样的混沌之中。</p>
+      <p style="color:#4a5e00;font-weight:650;margin-top:2rem">I think, this is why we need more language.<br>我想，这是为什么我们需要更多的语言。</p>
+    </div>
+  </div>
+
+  <div class="sub panel-tint" style="text-align:center">
+    <p class="cap" style="margin-bottom:2.5rem">Untitled<br>Digital painting<br>40 × 30 cm, 2026</p>
+    <img src="assets/cargo/presence_M3265217_Untitled_Artwork-63.webp" alt="" style="max-width:560px;margin:0 auto">
+  </div>
+
+</section>
+
+<!-- ================= BODY ================= -->
+<section class="page" data-page="body">
+
+  <div class="sub chapter-hero" style="padding-top:11rem">
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:2/span 7"><h1>The Body as a Vessel<br>身体作为容器</h1></div>
+    </div>
+    <div class="cols" style="margin-top:4rem">
+      <div></div>
+      <div class="lyric plain">
+        "There's ice in my water<br>And when I drink, it cuts my tongue<br>There's glass on the playground<br>It cuts my skin when I run"
+        <div class="credit"><i>Soft Universe</i><br>AURORA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub top">
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:2/span 4" class="quote-card">
+        <div class="datequote">
+          <span class="d">27th Apr 2026</span>
+          <i>"…An enormous cube, so black that its depths seem bottomless, sits in my chest. Every day, I go through life carrying this invisible cube."</i>
+          <i>"……有一个巨大，黑得深不见底的立方体，横亘在我的胸腔里。每天我都背着这个看不见的立方体在生活。"</i>
+        </div>
+      </div>
+      <div style="grid-column:8/span 4">
+        <img src="assets/cargo/body_H3265338_Screenshot-2026-12-06-at-18.38.55.webp" alt="" style="max-width:40%">
+      </div>
+    </div>
+  </div>
+
+  <div class="sub panel panel-dark" style="text-align:center">
+    <div style="max-width:420px;margin:0 auto">
+      <img src="assets/cargo/body_X3265264_26.webp" alt="">
+      <p style="color:#ffe8e8;margin-top:1rem;font-size:.95rem;line-height:1.4">To Survive, We Must Dissect Our Own Pain<br>Digital painting<br>30 × 40 cm, 2026</p>
+    </div>
+  </div>
+
+  <div class="sub panel panel-body">
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:2/span 8;color:#f8f3f3;font-size:1.05rem;line-height:1.6">
+        <p style="margin-bottom:1.1rem">My body is a sensitive sensor. It responds in many ways — a racing heart, trembling, ice-cold hands and feet. This is the most honest language of instinct.<br>
+        身体是我灵敏的传感器，它会有很多的反应——比如心跳加速，比如发抖，比如冰冷的四肢，这是本能最诚实的语言。</p>
+        <p style="margin-bottom:1.1rem">It is also a vessel for memories. A particular sound, a certain smell, a sensation — they accumulate in my body without my noticing, like layers of fallen snow.<br>
+        它也是记忆的承载容器，某个声音，某种气味，某种感觉，在不经意的瞬间堆积在身体里，如雪片般堆叠。</p>
+        <p>Stress manifests as a surge in appetite; sadness as a sudden loss of it. I tried to trust what I feel and to learn to listen to what my body is telling me.<br>
+        压力是食欲激增，悲伤是胃口骤减。我开始试着相信我的感受，学习倾听身体在向我说什么。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub panel-tint">
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:4/span 6">
+        <p style="margin-bottom:1.1rem">Every week before my therapy session, I filled in a questionnaire, using numbers to measure my feelings.<br>
+        每周咨询前，我填写一张问卷表格，用数字测量感受。</p>
+        <p style="margin-bottom:1.1rem"><b><i>"To what extent do you think you have COME to TERMS with the trauma?"</i></b><br><br>
+        <b><i>"When you think back to the trauma and the things that followed it, how UPSET do you feel?"</i></b><br>……</p>
+        <p>As though measuring a teardrop with a pair of vernier calipers, I wish I knew how to capture the entirety of a person's experience in numbers.<br>
+        仿佛用游标卡尺去测量一滴眼泪。我好希望自己知道，如何用数字来讲述一个人的全部经验。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub top">
+    <div class="cols">
+      <div></div>
+      <div style="grid-column:2/span 4">
+        What if the body itself is time?<br>如果也许，身体就是时间呢？<br><br>
+        Countless pasts lie buried deep within the body, unfolding across it like a map of time zones, all present at once.<br>
+        无数个过去都深埋在身体里，如同一副时区地图依次在身体延展开，同时在场。
+      </div>
+      <div style="grid-column:7/span 5">
+        <img src="assets/cargo/body_R3265270_28.webp" alt="">
+        <p class="cap">CPTSD<br>Digital painting<br>30 × 40 cm, 2026</p>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3.5rem">
+      <div style="grid-column:3/span 1"></div>
+      <div style="grid-column:4/span 5" class="quote-card">
+        <div class="datequote accent">
+          <span class="d">26th Sep 2026</span>
+          <i>"…I made that drawing of a needle piercing my chest, because my chest had been tightly clenched with grief for several days. By drawing it, my feelings become externalised, and the pain piercing my chest gradually subsided."</i>
+          <i>"……我画那张被针穿过胸膛的画，是因为我的胸口因为悲伤已经紧紧地绞了好几天，画下来就把这个感受外部化，那股刺穿我胸膛的疼痛就逐渐消解了。"</i>
+        </div>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3.5rem">
+      <div style="grid-column:7/span 5">
+        <img src="assets/cargo/body_Y3265272_29.webp" alt="">
+        <p class="cap">Missing<br>Digital painting<br>40 × 30 cm, 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="cols">
+      <div style="grid-column:2/span 5" style="text-align:center">
+        <img src="assets/cargo/body_M3265340_IMG_6030.webp" alt="" style="margin:0 auto">
+        <p class="cap" style="text-align:center;margin-top:.8rem">Diagnosed: A Mental Health Journey<br>Indra Gallery, London, October 2026</p>
+      </div>
+      <div style="grid-column:8/span 4">
+        I tried to do something with what I was feeling — to capture it, depict it, and then release it.<br><br>
+        Then one day, my paintings entered a gallery for the first time. The emotion it carried became separate from me and, for the first time, stood before strangers who knew nothing of my experience.<br><br>
+        In that moment, I felt an overwhelming sense of astonishment and liberation.<br><br>
+        我试着为自己的感受做一点什么，捕捉它，描绘它，然后释放它。<br>后来有一天，我的画第一次进入画廊。它脱离了我自己，第一次面向不知情的陌生人。<br>在那一刻，我感到极大的震撼和解放。
+      </div>
+    </div>
+    <div class="cols" style="margin-top:2.5rem">
+      <div style="grid-column:4/span 5"><img src="assets/cargo/body_F3276566_IMG_7090.webp" alt=""></div>
+    </div>
+  </div>
+
+  <div class="sub panel-tint">
+    <div class="cols">
+      <div style="grid-column:2/span 7" class="quote-card" style="max-width:none">
+        <div class="datequote accent">
+          <span class="d">24th Oct 2026</span>
+          <i>"It was overwhelming to see strangers stop in front of my paintings, spend time looking at them, and even take photographs of the text I had written…</i>
+          <i>People came with no expectations. There was nothing unusual about the expressions on their faces. In that moment, I almost cried. I thought: there are strangers willing to pause for me, even just for a few seconds? The more people stopped, the more I felt that my personal struggle was diluted, little by little, as more hearts came to share its weight.</i>
+          <i>All that had once occupied my entire world, all that had filled the space between my therapist and me, could now be laid out, externalised."</i>
+          <i>"看到陌生人在自己的画的面前驻足，停留，甚至拍下我写的简介，感觉非常震撼……人们不会带着预期。脸上只是写着稀松平常。那一瞬间我差点哭出来。我想，竟然有陌生人愿意为我停留那么几秒？有越多这样的驻足，我就感觉属于个人的困境就越稀释一点点，有更多的心一起分担。</i>
+          <i>那些曾经占据我整个世界的，填满了我和咨询师之间的一切，可以被铺开，被externalise。"</i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="cols">
+      <div style="grid-column:2/span 5">
+        <img src="assets/cargo/body_F3265350_The-Geomorphology-of-Grief_Milly-Zhang-2.webp" alt="">
+        <p class="cap">The Geomorphology of Grief | 悲伤地貌学<br>Acrylic on canvas<br>30 × 30 cm, 2026</p>
+      </div>
+      <div style="grid-column:8/span 4" class="quote-card">
+        <div class="datequote">
+          <span class="d">2nd Oct 2026</span>
+          <i>"…For the first time, my emotions have a place of their own in the physical world. They assert themselves, occupying a piece of space in this world, existing in this reality. I don't even need to be there to explain them, because they exist independently of me.</i>
+          <i>"……这是我的情绪第一次在真实世界有了自己的一席之地。它很霸道，占据了这个世界的一块空间，存在于这个现实。我甚至不需要在那里解释它，因为它独立于我而存在。</i>
+        </div>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:2.2rem;text-align:center">
+      <div></div>
+      <div style="grid-column:2/span 8">
+        <i>— Finally, my body no longer has to be the only vessel that carries them."<br>——终于，我不需要只用自己的身体来承载它了。"</i>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3rem">
+      <div style="grid-column:6/span 4">
+        <img src="assets/cargo/body_J3265355_Untitled_Artwork-626.webp" alt="">
+        <p class="cap">Untitled<br>Digital painting<br>30 × 40 cm, 2026</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= STATEMENT 2 / COLOPHON ================= -->
+<section class="page page-statement colophon" data-page="statement2">
+  <div class="sub top">
+    <div class="cols colophon-grid">
+      <div class="colophon-text">
+        <div class="block">
+          <b>An Archive of Being</b>
+          <i>A personal archive of living with PTSD</i>
+          2026
+        </div>
+        <div class="block">
+          <b>Artist &amp; Author</b>
+          Milly Zhang
+        </div>
+        <div class="block">
+          <b>Curation &amp; Web Design</b>
+          Milly Zhang
+        </div>
+        <div class="block">
+          <b>Artworks &amp; Archival Materials</b>
+          All original artworks, personal writings and archival materials were created or collected by the artist.
+        </div>
+        <div class="block">
+          <b>Acknowledgements</b>
+          With my deepest gratitude to my therapist, who helped me find the language to understand my own experience.<br>
+          And to those who have taken the time to witness it.
+        </div>
+        <div class="block">
+          <b>References &amp; Credits</b>
+          Frank, Arthur W. (1995). <i>The Wounded Storyteller: Body, Illness, and Ethics</i>. University of Chicago Press.<br>
+          Lyrics excerpt from "Soft Universe" by AURORA, from the album <i>Infections of a Different Kind – Step 1</i> (2018).
+        </div>
+        <div class="block">
+          <b>Contact</b>
+          ✉ zhangqingmilly@gmail.com<br>
+          ⌾ @qing_millyyyy
+        </div>
+      </div>
+      <div class="colophon-shot" style="grid-column:span 5">
+        <img src="assets/cargo/statement2_M3268835_Screenshot-2026-12-08-at-23.17.59.webp" alt="" style="width:59%;margin-left:auto;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.18)">
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sitefooter">
+  <div class="footer-row">
+    <a class="back-link" id="backLink" href="#">&lt; back</a>
+    <span class="footer-arrow" id="scrollHint"></span>
+    <a class="next-link" id="nextLink" href="#">next &gt;</a>
+  </div>
+  <p class="footer-copy">All Rights Reserved © 2026 Milly Zhang</p>
+</footer>
+
+<script>
+(function(){
+  var order = ["home","statement1","time","presence","body","statement2"];
+  var pages = {};
+  document.querySelectorAll('.page').forEach(function(p){ pages[p.dataset.page] = p; });
+  var backLink = document.getElementById('backLink');
+  var nextLink = document.getElementById('nextLink');
+  var scrollHint = document.getElementById('scrollHint');
+
+  function routeFromHash(){
+    var h = location.hash.replace('#','');
+    return order.indexOf(h) > -1 ? h : 'home';
+  }
+
+  function show(route){
+    order.forEach(function(k){ pages[k].classList.toggle('active', k === route); });
+    document.body.setAttribute('data-route', route);
+    var idx = order.indexOf(route);
+    if (idx <= 0){ backLink.setAttribute('hidden',''); } else {
+      backLink.removeAttribute('hidden'); backLink.href = '#' + order[idx-1];
+    }
+    if (idx === -1 || idx === order.length-1){ nextLink.setAttribute('hidden',''); } else {
+      nextLink.removeAttribute('hidden'); nextLink.href = '#' + order[idx+1];
+    }
+    scrollHint.textContent = (['time','presence','body'].indexOf(route) > -1) ? '↓' : '';
+    window.scrollTo(0,0);
+  }
+
+  window.addEventListener('hashchange', function(){ show(routeFromHash()); });
+  document.querySelectorAll('[data-link="home"]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); location.hash = 'home'; });
+  });
+  show(routeFromHash());
+})();
+</script>
+
+</body>
+</html>
